@@ -6,3 +6,5 @@ CHANGELOG.md
 blueprint.md
 *.aar
 *.jar
+!platforms/
+!platforms/**
