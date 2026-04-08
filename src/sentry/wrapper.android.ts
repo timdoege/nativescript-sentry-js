@@ -381,12 +381,19 @@ export namespace NATIVE {
                     configure(config: io.sentry.android.core.SentryAndroidOptions) {
                         // config.setLogger(new io.sentry.SystemOutLogger());
                         try {
-                            const { dsn, debug, disabledNativeIntegrations, enableNativeCrashHandling, beforeSend, beforeBreadcrumb, headers, ...otherOptions } = options;
+                            const { dsn, debug, enableLogs, disabledNativeIntegrations, enableNativeCrashHandling, beforeSend, beforeBreadcrumb, headers, ...otherOptions } = options;
 
                             config.setDsn(dsn || '');
                             if (!!debug) {
                                 io.sentry.Sentry.setLevel(io.sentry.SentryLevel.DEBUG);
                                 config.setDebug(debug);
+                            }
+                            if (enableLogs) {
+                                try {
+                                    config.getLogs().setEnabled(true);
+                                } catch (e) {
+                                    console.warn('Sentry: enableLogs requires sentry-android ≥ 8.37.1');
+                                }
                             }
                             Object.keys(otherOptions).forEach((k) => {
                                 const methodName = `set${capitalize(k)}`;

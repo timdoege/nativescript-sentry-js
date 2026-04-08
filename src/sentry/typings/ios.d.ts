@@ -1331,6 +1331,8 @@ declare class SentryOptions extends NSObject {
 
     enableFileIOTracing: boolean;
 
+    enableLogs: boolean;
+
     enableMetricKit: boolean;
 
     enableNetworkBreadcrumbs: boolean;

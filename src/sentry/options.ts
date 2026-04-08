@@ -219,6 +219,14 @@ export interface BaseNativescriptOptions {
      * @default false
      */
     enableTracing?: boolean;
+
+    /**
+     * Enables Sentry's structured Logs feature, allowing log messages to be captured and sent to Sentry.
+     * Requires sentry-cocoa ≥ 9.9.0 (iOS) and sentry-android ≥ 8.37.1 (Android).
+     *
+     * @default false
+     */
+    enableLogs?: boolean;
 }
 /**
  * Configuration options for the Sentry Nativescript SDK.

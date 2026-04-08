@@ -3822,8 +3822,14 @@ declare namespace io {
 			public setDiagnosticLevel(param0: io.sentry.SentryLevel): void;
 			public addEventProcessor(param0: io.sentry.EventProcessor): void;
 			public getFullyDisplayedReporter(): io.sentry.FullyDisplayedReporter;
+			public getLogs(): io.sentry.SentryOptions.Logs;
 		}
 		export namespace SentryOptions {
+			export class Logs extends java.lang.Object {
+				public static class: java.lang.Class<io.sentry.SentryOptions.Logs>;
+				public setEnabled(param0: boolean): void;
+				public isEnabled(): boolean;
+			}
 			export class BeforeBreadcrumbCallback extends java.lang.Object {
 				public static class: java.lang.Class<io.sentry.SentryOptions.BeforeBreadcrumbCallback>;
 				/**
