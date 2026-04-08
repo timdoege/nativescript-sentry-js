@@ -1,1 +1,1 @@
-pod 'Sentry/HybridSDK', :git => 'https://github.com/getsentry/sentry-cocoa.git', :tag => '9.9.0'
+pod 'Sentry/Core', :git => 'https://github.com/getsentry/sentry-cocoa.git', :tag => '9.9.0'
