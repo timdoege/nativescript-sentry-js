@@ -330,25 +330,29 @@ export namespace NATIVE {
     let buildInfo: io.sentry.android.core.BuildInfoProvider;
 
     function addPackages(event: io.sentry.SentryEvent, sdk: io.sentry.protocol.SdkVersion) {
-        const eventSdk = event.getSdk();
-        if (eventSdk && sdk && eventSdk.getName() === SDK_NAME) {
-            // getPackageSet()/getIntegrationSet() replaced the deprecated getPackages()/getIntegrations() in Android SDK v8
-            const sentryPackages = sdk.getPackageSet();
-            if (sentryPackages != null) {
-                const arr = sentryPackages.toArray();
-                for (let index = 0; index < arr.length; index++) {
-                    const sentryPackage = arr[index] as io.sentry.protocol.SentryPackage;
-                    eventSdk.addPackage(sentryPackage.getName(), sentryPackage.getVersion());
+        try {
+            const eventSdk = event.getSdk();
+            if (eventSdk && sdk && eventSdk.getName() === SDK_NAME) {
+                // getPackageSet()/getIntegrationSet() replaced the deprecated getPackages()/getIntegrations() in Android SDK v8
+                const sentryPackages = sdk.getPackageSet();
+                if (sentryPackages != null) {
+                    const arr = sentryPackages.toArray();
+                    for (let index = 0; index < arr.length; index++) {
+                        const sentryPackage = arr[index] as io.sentry.protocol.SentryPackage;
+                        eventSdk.addPackage(sentryPackage.getName(), sentryPackage.getVersion());
+                    }
                 }
-            }
-            const integrations = sdk.getIntegrationSet();
-            if (integrations != null) {
-                const intArr = integrations.toArray();
-                for (let index = 0; index < intArr.length; index++) {
-                    eventSdk.addIntegration(intArr[index] as string);
+                const integrations = sdk.getIntegrationSet();
+                if (integrations != null) {
+                    const intArr = integrations.toArray();
+                    for (let index = 0; index < intArr.length; index++) {
+                        eventSdk.addIntegration(intArr[index] as string);
+                    }
                 }
+                event.setSdk(eventSdk);
             }
-            event.setSdk(eventSdk);
+        } catch (e) {
+            // Non-fatal: package metadata enrichment failed (likely SDK API version mismatch)
         }
     }
     export async function initNativeSdk(originalOptions: NativescriptOptions = {}): Promise<boolean> {
