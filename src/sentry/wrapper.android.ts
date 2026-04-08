@@ -332,17 +332,20 @@ export namespace NATIVE {
     function addPackages(event: io.sentry.SentryEvent, sdk: io.sentry.protocol.SdkVersion) {
         const eventSdk = event.getSdk();
         if (eventSdk && sdk && eventSdk.getName() === SDK_NAME) {
-            const sentryPackages = sdk.getPackages();
+            // getPackageSet()/getIntegrationSet() replaced the deprecated getPackages()/getIntegrations() in Android SDK v8
+            const sentryPackages = sdk.getPackageSet();
             if (sentryPackages != null) {
-                for (let index = 0; index < sentryPackages.size(); index++) {
-                    const sentryPackage = sentryPackages.get(index);
+                const arr = sentryPackages.toArray();
+                for (let index = 0; index < arr.length; index++) {
+                    const sentryPackage = arr[index] as io.sentry.protocol.SentryPackage;
                     eventSdk.addPackage(sentryPackage.getName(), sentryPackage.getVersion());
                 }
             }
-            const integrations = sdk.getIntegrations();
+            const integrations = sdk.getIntegrationSet();
             if (integrations != null) {
-                for (let index = 0; index < integrations.size(); index++) {
-                    eventSdk.addIntegration(integrations.get(index));
+                const intArr = integrations.toArray();
+                for (let index = 0; index < intArr.length; index++) {
+                    eventSdk.addIntegration(intArr[index] as string);
                 }
             }
             event.setSdk(eventSdk);
