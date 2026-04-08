@@ -281,7 +281,11 @@ export namespace NATIVE {
             }
 
             // Content type is not inside BaseEnvelopeItemHeaders.
-            (itemHeader as BaseEnvelopeItemHeaders).content_type = 'application/json';
+            // Preserve any content_type already set by the SDK (e.g. log envelopes use
+            // 'application/vnd.sentry.items.log+json'); fall back to 'application/json'.
+            if ((itemHeader as BaseEnvelopeItemHeaders).content_type == null) {
+                (itemHeader as BaseEnvelopeItemHeaders).content_type = 'application/json';
+            }
             (itemHeader as BaseEnvelopeItemHeaders).length = bytesPayload.length;
             const serializedItemHeaderBytes = strToTypedArray(JSON.stringify(itemHeader) + '\n');
 
