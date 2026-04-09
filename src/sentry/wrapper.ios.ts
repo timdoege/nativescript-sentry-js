@@ -351,7 +351,7 @@ export namespace NATIVE {
             });
             const mutDict = NSMutableDictionary.alloc().initWithDictionary(dataSerialize(toPassOptions, true));
 
-            nSentryOptions = SentryOptions.alloc().initWithDictDidFailWithError(mutDict as any);
+            nSentryOptions = PrivateSentrySDKOnly.optionsWithDictionaryDidFailWithError(mutDict as any, null);
 
             // before send right now is never called when we send the envelope. Only on native crash
             nSentryOptions.beforeSend = (event: SentryEvent) => {
@@ -404,20 +404,7 @@ export namespace NATIVE {
                 return breadcrumb;
             };
             if (enableNativeCrashHandling === false) {
-                const integrations = nSentryOptions.integrations.mutableCopy();
-                integrations.removeObject('SentryCrashIntegration');
-                nSentryOptions.integrations = integrations;
-            }
-            if (disabledNativeIntegrations) {
-                const integrations = nSentryOptions.integrations.mutableCopy() as NSMutableArray<any>;
-                const size = integrations.count;
-                for (let index = size - 1; index >= 0; index--) {
-                    const inte = integrations.objectAtIndex(index);
-                    if (disabledNativeIntegrations.indexOf(inte) !== -1) {
-                        integrations.removeObject(inte);
-                    }
-                }
-                nSentryOptions.integrations = integrations;
+                nSentryOptions.enableCrashHandler = false;
             }
 
             if (enableAutoPerformanceTracking !== undefined) {

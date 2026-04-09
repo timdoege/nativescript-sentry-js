@@ -47,6 +47,8 @@ declare class PrivateSentrySDKOnly extends NSObject {
 
     static userWithDictionary(dictionary: NSDictionary<any, any>): SentryUser;
 
+    static optionsWithDictionaryDidFailWithError(options: NSDictionary<string, any>, error: any): SentryOptions;
+
     static readonly appStartMeasurement: SentryAppStartMeasurement;
 
     static appStartMeasurementHybridSDKMode: boolean;
@@ -1289,8 +1291,6 @@ declare class SentryOptions extends NSObject {
 
     static alloc(): SentryOptions; // inherited from NSObject
 
-    static defaultIntegrations(): NSArray<string>;
-
     static new(): SentryOptions; // inherited from NSObject
 
     appHangTimeoutInterval: number;
@@ -1373,8 +1373,6 @@ declare class SentryOptions extends NSObject {
 
     initialScope: (p1: SentryScope) => SentryScope;
 
-    integrations: NSArray<string>;
-
     readonly isProfilingEnabled: boolean;
 
     readonly isTracingEnabled: boolean;
@@ -1420,8 +1418,6 @@ declare class SentryOptions extends NSObject {
     addInAppExclude(inAppExclude: string): void;
 
     addInAppInclude(inAppInclude: string): void;
-
-    initWithDictDidFailWithError(options: NSDictionary<string, any>): this;
 }
 
 declare class SentryRequest extends NSObject implements SentrySerializable {
