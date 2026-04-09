@@ -1,5 +1,5 @@
 
-declare class NSSentrySDK extends SentrySDK {
+declare class NSSentrySDK extends NSObject {
 
     static alloc(): NSSentrySDK; // inherited from NSObject
 

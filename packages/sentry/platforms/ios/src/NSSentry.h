@@ -1,7 +1,12 @@
 #import <Sentry/Sentry.h>
 #import <Sentry/SentryAppStartMeasurement.h>
 
-@interface NSSentrySDK: SentrySDK
+// NSSentrySDK is a NativeScript-accessible ObjC wrapper that delegates hybrid-SDK
+// operations to PrivateSentrySDKOnly. SDK lifecycle methods (start, flush, close,
+// crash) are called directly on SentrySDK from the JavaScript wrapper, which
+// accesses it via NativeScript's Swift @objc metadata.
+@interface NSSentrySDK: NSObject
+
 + (void)captureEnvelope:(SentryEnvelope *)envelope;
 + (void)storeEnvelope:(SentryEnvelope *)envelope;
 + (nullable SentryEnvelope *)envelopeWithData:(NSData *)data;

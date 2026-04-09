@@ -149,7 +149,7 @@ export namespace NATIVE {
         return nativeRelease;
     }
     export async function closeNativeSdk() {
-        NSSentrySDK.close();
+        SentrySDK.close();
     }
 
     /**
@@ -297,7 +297,7 @@ export namespace NATIVE {
             NSSentrySDK.captureEnvelope(nEnvelope);
         }
         if (sentryOptions.flushSendEvent) {
-            NSSentrySDK.flush(0);
+            SentrySDK.flush(0);
         }
     }
     let sentryOptions: NativescriptOptions;
@@ -413,7 +413,7 @@ export namespace NATIVE {
             }
             const sdkVersion = PrivateSentrySDKOnly.getSdkVersionString();
             PrivateSentrySDKOnly.setSdkNameAndVersionString('sentry.cocoa.nativescript', sdkVersion);
-            NSSentrySDK.startWithOptions(nSentryOptions);
+            SentrySDK.startWithOptions(nSentryOptions);
 
             return true;
         } catch (error) {
@@ -424,10 +424,10 @@ export namespace NATIVE {
     }
 
     export function nativeCrash() {
-        NSSentrySDK.crash();
+        SentrySDK.crash();
     }
     export function flush(timeout: number) {
-        NSSentrySDK.flush(timeout);
+        SentrySDK.flush(timeout);
     }
 
     function dictToJSON(dict) {
@@ -438,7 +438,7 @@ export namespace NATIVE {
             throw _DisabledNativeError;
         }
         let serializedScope: any = {};
-        NSSentrySDK.configureScope((scope) => {
+        SentrySDK.configureScope((scope) => {
             try {
                 const result = dictToJSON(scope.serialize());
                 result['user'] = result['user'] || { id: NSSentrySDK.installationID };
@@ -501,7 +501,7 @@ export namespace NATIVE {
         if (!enableNative) {
             return;
         }
-        NSSentrySDK.configureScope((scope: SentryScope) => {
+        SentrySDK.configureScope((scope: SentryScope) => {
             const [filteredUser, otherUserKeys] = splitObject(user, ['id', 'email', 'username', 'ip_address']);
 
             if (!filteredUser && !otherUserKeys) {
@@ -535,7 +535,7 @@ export namespace NATIVE {
         if (!enableNative) {
             return;
         }
-        NSSentrySDK.configureScope((scope: SentryScope) => {
+        SentrySDK.configureScope((scope: SentryScope) => {
             if (value) {
                 scope.setTagValueForKey(key, value);
             } else {
@@ -548,7 +548,7 @@ export namespace NATIVE {
         if (!enableNative) {
             return;
         }
-        NSSentrySDK.configureScope((scope: SentryScope) => {
+        SentrySDK.configureScope((scope: SentryScope) => {
             if (extra) {
                 scope.setExtraValueForKey(key, extra);
             } else {
@@ -561,7 +561,7 @@ export namespace NATIVE {
         if (!enableNative) {
             return;
         }
-        NSSentrySDK.configureScope((scope: SentryScope) => {
+        SentrySDK.configureScope((scope: SentryScope) => {
             const breadcrumbInstance = SentryBreadcrumb.alloc().init();
 
             if (breadcrumb.level) {
@@ -596,7 +596,7 @@ export namespace NATIVE {
     //     if (!enableNative) {
     //         return;
     //     }
-    //     NSSentrySDK.configureScope((scope: SentryScope) => {
+    //     SentrySDK.configureScope((scope: SentryScope) => {
 
     //         if (attachment.data) {
     //             if (typeof attachment.data === 'string') {
@@ -612,13 +612,13 @@ export namespace NATIVE {
         if (!enableNative) {
             return;
         }
-        NSSentrySDK.configureScope((scope: SentryScope) => scope.clearBreadcrumbs());
+        SentrySDK.configureScope((scope: SentryScope) => scope.clearBreadcrumbs());
     }
     export function setContext(key: string, context: { [key: string]: any } | null) {
         if (!enableNative) {
             return;
         }
-        NSSentrySDK.configureScope((scope: SentryScope) => {
+        SentrySDK.configureScope((scope: SentryScope) => {
             if (!context) {
                 scope.setContextValueForKey(null, key);
             } else {
