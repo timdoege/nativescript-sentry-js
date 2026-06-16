@@ -300,9 +300,17 @@ export namespace NATIVE {
     }
 
     export async function captureEnvelope(envelope: string | Uint8Array | number[], { store }: { store?: boolean } = {}) {
+        let out: java.io.FileOutputStream | undefined;
         try {
             const outboxPath = new java.io.File(nSentryOptions.getOutboxPath(), java.util.UUID.randomUUID().toString());
-            const out = new java.io.FileOutputStream(outboxPath);
+            // FileOutputStream does not create parent dirs. The native EnvelopeCache
+            // creates the outbox lazily, so a JS-side envelope write can hit ENOENT
+            // before it exists (breaks structured logs + JS-captured events). Ensure it.
+            const outboxDir = outboxPath.getParentFile();
+            if (outboxDir && !outboxDir.exists()) {
+                outboxDir.mkdirs();
+            }
+            out = new java.io.FileOutputStream(outboxPath);
             if (ArrayBuffer.isView(envelope)) {
                 out.write(pointsFromBuffer(envelope, true, false));
             } else if (Array.isArray(envelope)) {
@@ -310,10 +318,18 @@ export namespace NATIVE {
             } else {
                 out.write(new java.lang.String(envelope).getBytes(java.nio.charset.Charset.forName('UTF-8')));
             }
+            out.close();
+            out = undefined;
             return true;
         } catch (err) {
             console.error('captureEnvelope error', err, err.stack);
             return false;
+        } finally {
+            if (out) {
+                try {
+                    out.close();
+                } catch {}
+            }
         }
     }
 
